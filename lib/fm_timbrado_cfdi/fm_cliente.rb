@@ -5,7 +5,8 @@ require 'fm_timbrado_cfdi/fm_respuesta_cancelacion'
 module FmTimbradoCfdi
   class FmCliente
     attr_accessor :user_id, :user_pass, :namespace, :fm_wsdl, :endpoint,
-      :ssl_verify_mode, :log, :log_level, :logger, :ssl_ciphers
+      :ssl_verify_mode, :log, :log_level, :logger, :ssl_ciphers,
+      :open_timeout, :read_timeout
 
     def initialize
       # La configuracion por default es la del ambiente de pruebas de FM
@@ -61,8 +62,8 @@ module FmTimbradoCfdi
         globals.log_level       log_level
         globals.log             log
         globals.logger          logger if logger
-        globals.open_timeout    15
-        globals.read_timeout    15
+        globals.open_timeout    open_timeout || 15
+        globals.read_timeout    read_timeout || 15
         globals.ssl_ciphers     ssl_ciphers || 'DEFAULT@SECLEVEL=0'
       end
     end
